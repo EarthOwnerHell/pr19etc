@@ -1,0 +1,94 @@
+#root {
+  max-width: 1560px;
+  margin: 15px;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(276deg, #e18b60, #d5f78c, #d674f6, #3c58a7);
+  background-size: 240% 240%;
+  animation: gradient-animation 24s ease infinite;
+}
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.App {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+}
+.roadmap {
+  display: flex;
+  justify-content: space-around;
+  max-width: 700px;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+.wrapper {
+  height: 1000px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center; /* Центрируем содержимое */
+}
+.progress__h1 {
+  border: 1px solid;
+  border-radius: 30px;
+}
+
+.progress-bar-container {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.progress-bar {
+  width: 100%;
+  max-width: 400px;
+  height: 20px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 auto 10px auto;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #51cf66, #2f9e44);
+  border-radius: 8px;
+  transition: width 0.5s ease-in-out;
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}
+
+.progress-text {
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  font-size: 1.1em;
+}
+
+/* Стили для заголовков прогресса */
+.progress__h1 {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  padding: 15px 30px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.progressFull,
+.progressCompleted {
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  margin: 10px 0;
+}

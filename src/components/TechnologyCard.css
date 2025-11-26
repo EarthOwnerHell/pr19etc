@@ -1,0 +1,117 @@
+.card-not-started,
+.card-completed,
+.card-in-progress {
+  width: 400px;
+  max-width: 90%;
+  height: 120px;
+  border-radius: 16px;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white; /* Белый текст для контраста */
+  font-family: "Arial", sans-serif;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Анимация при наведении */
+}
+
+/* Эффект при наведении */
+.card-not-started:hover,
+.card-completed:hover,
+.card-in-progress:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Контент карточки */
+.card__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  gap: 10px;
+}
+
+.card__header {
+  font-size: 1.4em;
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.card__description {
+  font-size: 1em;
+  opacity: 0.9;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.card__sticker {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 1.5em;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+/* Улучшаем анимации градиентов */
+.card-not-started {
+  background: linear-gradient(135deg, #ff6b6b, #c23636, #8b0000);
+  background-size: 200% 200%;
+}
+
+.card-completed {
+  background: linear-gradient(135deg, #51cf66, #2f9e44, #1c7c2a);
+  background-size: 200% 200%;
+}
+
+.card-in-progress {
+  background: linear-gradient(135deg, #4dabf7, #1971c2, #0c4a86);
+  background-size: 200% 200%;
+}
+
+/* Добавляем блестящий эффект */
+.card-not-started::before,
+.card-completed::before,
+.card-in-progress::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.card-not-started:hover::before,
+.card-completed:hover::before,
+.card-in-progress:hover::before {
+  left: 100%;
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+  .card-not-started,
+  .card-completed,
+  .card-in-progress {
+    height: 100px;
+    padding: 15px;
+  }
+
+  .card__header {
+    font-size: 1.2em;
+  }
+
+  .card__description {
+    font-size: 0.9em;
+  }
+}
